@@ -1,30 +1,41 @@
 # atatakeisi
 
-Rust・WebAssembly・Lean 4 や M5Stack / ESP32 を使った個人開発リポジトリを公開しています。
+音響機材をどう積むか、手のひらサイズのロボットをどう動かすか。身近な疑問を、ブラウザで試せるアプリや電子工作にしています。
 
-## 公開リポジトリ（新しい順）
+## Loadform 2 ｜ 音響機材の積載シミュレーション
 
-| リポジトリ | 公開ページ | 主な技術 | 概要 |
-| --- | --- | --- | --- |
-| [Loadform2](https://github.com/atatakeisi/Loadform2) | [開く](https://atatakeisi.github.io/Loadform2/) | Rust / Wasm / Lean 4 | 音響機材の積載シミュレーション（試作・実運搬不可） |
-| [Loadform](https://github.com/atatakeisi/Loadform) | — | JavaScript | 音響機材の積載シミュレーション（旧版・試作） |
-| [chibi-stackchan-rust](https://github.com/atatakeisi/chibi-stackchan-rust) | — | Rust / C++ | ATOMS3R＋Atomic Echo Base 向け ちびスタックちゃん（音声解析を Rust に移植） |
-| [chibi-stackchan-updates](https://github.com/atatakeisi/chibi-stackchan-updates) | — | HTML | ATOMS3R ちびスタックちゃんの初回 USB 更新と OTA 配布サイト |
-| [Rust-TAX](https://github.com/atatakeisi/Rust-TAX) | [開く](https://atatakeisi.github.io/Rust-TAX/) | Rust / Wasm | TikTok ライバー向け 税金・国保シミュレーター |
-| [Rustani](https://github.com/atatakeisi/Rustani) | [開く](https://atatakeisi.github.io/Rustani/) | Rust / Wasm | Rust 製の表計算アプリ（WebAssembly・デスクトップ対応） |
-| [atatarastata](https://github.com/atatakeisi/atatarastata) | [開く](https://atatakeisi.github.io/rustani/) | Web 配布 | Rustani ブラウザ版の配布・利用ガイド・ライセンス表記 |
-| [chibi-stackchan](https://github.com/atatakeisi/chibi-stackchan) | — | C++ | ちびスタックちゃん（C++ 版） |
-| [ATOMS30009](https://github.com/atatakeisi/ATOMS30009) | — | C++ | M5Stack ATOM S3 + SCS0009 関連プロジェクト |
-| [ATOMS3_SCS0009](https://github.com/atatakeisi/ATOMS3_SCS0009) | — | C++ | M5Stack ATOM S3 + SCS0009 サーボ 4脚ロボットコントローラー（Wi-Fi Web UI） |
-| [Github_SuperGuide](https://github.com/atatakeisi/Github_SuperGuide) | — | HTML | GitHub 超入門 |
+先に降ろしたい機材を、ほかのケースを動かさずに取り出せるでしょうか。架空の機材16点をドラッグして並べ替え、積み込みと荷降ろしの順番を試せます。
 
-## フォーク
+**[ブラウザで試す](https://atatakeisi.github.io/Loadform2/)**　·　[操作ガイド](https://atatakeisi.github.io/Loadform2/guide.html)　·　[ソースコード](https://github.com/atatakeisi/Loadform2)　·　[Lean 4 で検証した範囲](https://github.com/atatakeisi/Loadform2/blob/main/formal/README.md)
 
-| リポジトリ | 主な技術 | 概要 |
+> 架空の条件で試すための試作品です。荷崩れや軸重などの安全性は判定できません。実際の運搬には使えません。
+
+[![Loadform 2 の積載計画画面。荷室内の機材配置と積み込み順](https://atatakeisi.github.io/Loadform2/guide-plan.png)](https://atatakeisi.github.io/Loadform2/)
+
+Rust · WebAssembly · WebGL · Lean 4
+
+## ブラウザで使えるツール
+
+| 作品 | できること | コード |
 | --- | --- | --- |
-| [codex](https://github.com/atatakeisi/codex) | Rust | Lightweight coding agent that runs in your terminal |
-| [MDword](https://github.com/atatakeisi/MDword) | Rust | Clean-room reimplementation of Microsoft Word in pure Rust |
+| [Rustani](https://atatakeisi.github.io/Rustani/) | ブラウザで表を作って計算する。GridCraft をもとにした非公式の改変版です。 | [Rustani](https://github.com/atatakeisi/Rustani) |
+| [Rust-TAX](https://atatakeisi.github.io/Rust-TAX/) | TikTok ライバー向けに、配信収入から税金や国民健康保険料の目安を試算する。 | [Rust-TAX](https://github.com/atatakeisi/Rust-TAX) |
+| [GitHub 超入門](https://atatakeisi.github.io/Github_SuperGuide/) | GitHub の基本を初めての人向けに解説。 | [Github_SuperGuide](https://github.com/atatakeisi/Github_SuperGuide) |
+
+## M5Stack で作るロボット
+
+### ちびスタックちゃん
+
+ATOMS3R と Atomic Echo Base で動く小さなロボットです。C++ 版から、録音後の音声解析を Rust に移植しました。
+
+[Rust と C++ の混在版](https://github.com/atatakeisi/chibi-stackchan-rust)　·　[C++ 版](https://github.com/atatakeisi/chibi-stackchan)　·　[USB・OTA 更新ガイド](https://atatakeisi.github.io/chibi-stackchan-updates/)
+
+### 四足歩行ロボット
+
+ATOM S3 から SCS0009 サーボを制御し、Wi-Fi 経由でブラウザから操作します。
+
+[8軸コントローラー](https://github.com/atatakeisi/ATOMS30009)　·　[サーボ制御と Web UI](https://github.com/atatakeisi/ATOMS3_SCS0009)
 
 ---
 
-[公開リポジトリのみを GitHub で一覧表示](https://github.com/atatakeisi?tab=repositories&type=public)
+[公開リポジトリ一覧](https://github.com/atatakeisi?tab=repositories&type=public)　·　[Loadform 旧版](https://github.com/atatakeisi/Loadform)
